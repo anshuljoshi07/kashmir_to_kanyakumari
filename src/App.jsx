@@ -1,4 +1,8 @@
 import { useState } from "react";
+import { IndiaMap } from "./components/IndiaMap";
+
+const BASE_URL = import.meta.env.BASE_URL || "/";
+const getImagePath = (path) => `${BASE_URL}${path}`;
 
 const GEMS = [
   {
@@ -169,15 +173,15 @@ const ITINERARIES = [
     color: "#c77c3a",
     accent: "#f4a261",
     stops: [
-      { name: "Srinagar / Gurez Valley", state: "J&K", note: "Take a night bus from Srinagar to Gurez via Bandipora — dawn reveals the valley in mist", lat: 34.5194, lng: 74.9714 },
-      { name: "Jammu", state: "J&K", note: "Overnight train to Delhi (Jammu Tawi – Hazrat Nizamuddin Express)", lat: 32.7266, lng: 74.857 },
-      { name: "Delhi → Jhansi", state: "UP", note: "Night train — Shatabdi or Bhopal Express. Skip Delhi, sleep through it", lat: 25.4484, lng: 78.5685 },
-      { name: "Orchha", state: "MP", note: "Short bus from Jhansi. Fort-temples rising from the Betwa River — underrated Mughal-Rajput masterpiece", lat: 25.3516, lng: 78.6399 },
-      { name: "Dholavira", state: "Gujarat", note: "Night train Jhansi → Bhuj, then shared jeep. A 5,000-year-old city in salt desert", lat: 23.8878, lng: 70.213 },
-      { name: "Lonar Crater", state: "Maharashtra", note: "Bus to Aurangabad, then to Lonar. A Martian lake in a meteorite crater", lat: 19.9754, lng: 76.5096 },
-      { name: "Gandikota", state: "Andhra Pradesh", note: "Night train to Kurnool, then bus. India's unknown Grand Canyon", lat: 15.4156, lng: 78.2558 },
-      { name: "Hampi", state: "Karnataka", note: "Bus via Bellary. Boulders and ruins under a tangerine sky", lat: 15.335, lng: 76.46 },
-      { name: "Kanyakumari", state: "Tamil Nadu", note: "Overnight train from Hospet → Kanyakumari via Bangalore. Three oceans at dawn.", lat: 8.0883, lng: 77.5385 },
+      { name: "Srinagar / Gurez Valley", state: "J&K", note: "Take a night bus from Srinagar to Gurez via Bandipora — dawn reveals the valley in mist", coordinates: [185, 75], travelTime: "Start", image: "images/gurez_valley.png" },
+      { name: "Jammu", state: "J&K", note: "Overnight train to Delhi (Jammu Tawi – Hazrat Nizamuddin Express)", coordinates: [185, 125], travelTime: "12 hrs (Mountain Bus)", image: "images/gurez_valley.png" },
+      { name: "Delhi → Jhansi", state: "UP", note: "Night train — Shatabdi or Bhopal Express. Skip Delhi, sleep through it", coordinates: [220, 205], travelTime: "10 hrs (Jammu Tawi Express)", image: "images/spiti_valley.png" },
+      { name: "Orchha", state: "MP", note: "Short bus from Jhansi. Fort-temples rising from the Betwa River — underrated Mughal-Rajput masterpiece", coordinates: [246, 282], travelTime: "4.5 hrs (Shatabdi Express)", image: "images/hampi.png" },
+      { name: "Dholavira", state: "Gujarat", note: "Night train Jhansi → Bhuj, then shared jeep. A 5,000-year-old city in salt desert", coordinates: [108, 305], travelTime: "18 hrs (Intercity Train)", image: "images/jaisalmer.png" },
+      { name: "Lonar Crater", state: "Maharashtra", note: "Bus to Aurangabad, then to Lonar. A Martian lake in a meteorite crater", coordinates: [205, 410], travelTime: "14 hrs (Sleeper Bus)", image: "images/varkala.png" },
+      { name: "Gandikota", state: "Andhra Pradesh", note: "Night train to Kurnool, then bus. India's unknown Grand Canyon", coordinates: [202, 532], travelTime: "16 hrs (Train & Jeep)", image: "images/jaisalmer.png" },
+      { name: "Hampi", state: "Karnataka", note: "Bus via Bellary. Boulders and ruins under a tangerine sky", coordinates: [182, 510], travelTime: "6 hrs (Local Bus)", image: "images/hampi.png" },
+      { name: "Kanyakumari", state: "Tamil Nadu", note: "Overnight train from Hospet → Kanyakumari via Bangalore. Three oceans at dawn.", coordinates: [184, 665], travelTime: "18 hrs (Hampi Express)", image: "images/varkala.png" },
     ],
   },
   {
@@ -189,15 +193,15 @@ const ITINERARIES = [
     color: "#2d6a4f",
     accent: "#52b788",
     stops: [
-      { name: "Srinagar", state: "J&K", note: "Start at Dal Lake, take a night bus south toward Jammu", lat: 34.0837, lng: 74.7973 },
-      { name: "Siliguri / Sandakphu", state: "West Bengal", note: "Train to NJP, then shared jeep to Maneybhanjang. Trek to Sandakphu — see Everest at dawn", lat: 27.0086, lng: 88.2659 },
-      { name: "Majuli Island", state: "Assam", note: "Night train to Jorhat, ferry to world's largest river island", lat: 26.9525, lng: 94.1632 },
-      { name: "Ziro Valley", state: "Arunachal Pradesh", note: "Bus via Itanagar. Apatani tribe, bamboo houses, endless green", lat: 27.6145, lng: 93.8315 },
-      { name: "Dzukou Valley", state: "Nagaland", note: "Bus to Kohima, then trek. Camp above the cloud in a sea of lilies", lat: 25.4503, lng: 94.0931 },
-      { name: "Unakoti", state: "Tripura", note: "Long bus to Agartala, then north. Cliff-carved gods in the jungle", lat: 24.3165, lng: 92.0802 },
-      { name: "Mawlynnong", state: "Meghalaya", note: "Bus via Shillong. Asia's cleanest village & living root bridges", lat: 25.1965, lng: 91.9219 },
-      { name: "Kolkata → Chennai", state: "Multiple", note: "Howrah to Chennai overnight train (Coromandel Express — iconic)", lat: 22.5726, lng: 88.3639 },
-      { name: "Kanyakumari", state: "Tamil Nadu", note: "Train from Chennai. The very end of India. Three seas.", lat: 8.0883, lng: 77.5385 },
+      { name: "Srinagar", state: "J&K", note: "Start at Dal Lake, take a night bus south toward Jammu", coordinates: [185, 75], travelTime: "Start", image: "images/gurez_valley.png" },
+      { name: "Siliguri / Sandakphu", state: "West Bengal", note: "Train to NJP, then shared jeep to Maneybhanjang. Trek to Sandakphu — see Everest at dawn", coordinates: [418, 275], travelTime: "36 hrs (Long-distance Train)", image: "images/gurez_valley.png" },
+      { name: "Majuli Island", state: "Assam", note: "Night train to Jorhat, ferry to world's largest river island", coordinates: [560, 238], travelTime: "12 hrs (Train & Ferry)", image: "images/ziro_valley.png" },
+      { name: "Ziro Valley", state: "Arunachal Pradesh", note: "Bus via Itanagar. Apatani tribe, bamboo houses, endless green", coordinates: [572, 222], travelTime: "6 hrs (Hill Sumo)", image: "images/ziro_valley.png" },
+      { name: "Dzukou Valley", state: "Nagaland", note: "Bus to Kohima, then trek. Camp above the cloud in a sea of lilies", coordinates: [578, 265], travelTime: "8 hrs (Nagaland Sumo)", image: "images/ziro_valley.png" },
+      { name: "Unakoti", state: "Tripura", note: "Long bus to Agartala, then north. Cliff-carved gods in the jungle", coordinates: [468, 290], travelTime: "14 hrs (Bus & Jeep)", image: "images/hampi.png" },
+      { name: "Mawlynnong", state: "Meghalaya", note: "Bus via Shillong. Asia's cleanest village & living root bridges", coordinates: [452, 292], travelTime: "8 hrs (Shillong Bus)", image: "images/ziro_valley.png" },
+      { name: "Kolkata → Chennai", state: "Multiple", note: "Howrah to Chennai overnight train (Coromandel Express — iconic)", coordinates: [412, 335], travelTime: "18 hrs (Coromandel Express)", image: "images/hampi.png" },
+      { name: "Kanyakumari", state: "Tamil Nadu", note: "Train from Chennai. The very end of India. Three seas.", coordinates: [184, 665], travelTime: "12 hrs (Ananthapuri Express)", image: "images/varkala.png" },
     ],
   },
   {
@@ -209,15 +213,15 @@ const ITINERARIES = [
     color: "#6b4e71",
     accent: "#b48be4",
     stops: [
-      { name: "Gurez Valley", state: "J&K", note: "Bus from Srinagar to Bandipora — a valley sealed by snow most of the year", lat: 34.5194, lng: 74.9714 },
-      { name: "Chandipur Beach", state: "Odisha", note: "Train via Delhi to Balasore. The sea that disappears and reappears twice daily", lat: 21.4614, lng: 87.0362 },
-      { name: "Puri / Chilika Lake", state: "Odisha", note: "Bus south. Chilika — Asia's largest brackish lake, pink flamingos & Irrawaddy dolphins", lat: 19.8134, lng: 85.8312 },
-      { name: "Lonar Crater", state: "Maharashtra", note: "Train to Aurangabad, bus to Lonar. Martian alkaline lake", lat: 19.9754, lng: 76.5096 },
-      { name: "Shani Shingnapur", state: "Maharashtra", note: "Bus from Aurangabad. Village with no doors — no theft in 300 years", lat: 19.7658, lng: 74.9588 },
-      { name: "Gokarna", state: "Karnataka", note: "Night train to Gokarna Road station. Cliffs, caves, uncrowded beaches", lat: 14.5479, lng: 74.3188 },
-      { name: "Varkala", state: "Kerala", note: "Bus south. Red cliff beaches, ayurvedic spa culture", lat: 8.7354, lng: 76.7146 },
-      { name: "Dhanushkodi", state: "Tamil Nadu", note: "Bus via Madurai to Rameswaram, then jeep to ghost town at land's end", lat: 9.1767, lng: 79.4072 },
-      { name: "Kanyakumari", state: "Tamil Nadu", note: "Bus along coast. Sunrise where three oceans meet.", lat: 8.0883, lng: 77.5385 },
+      { name: "Gurez Valley", state: "J&K", note: "Bus from Srinagar to Bandipora — a valley sealed by snow most of the year", coordinates: [185, 75], travelTime: "Start", image: "images/gurez_valley.png" },
+      { name: "Chandipur Beach", state: "Odisha", note: "Train via Delhi to Balasore. The sea that disappears and reappears twice daily", coordinates: [372, 375], travelTime: "36 hrs (Train Connection)", image: "images/varkala.png" },
+      { name: "Puri / Chilika Lake", state: "Odisha", note: "Bus south. Chilika — Asia's largest brackish lake, pink flamingos & Irrawaddy dolphins", coordinates: [348, 410], travelTime: "3.5 hrs (Local Train)", image: "images/varkala.png" },
+      { name: "Lonar Crater", state: "Maharashtra", note: "Train to Aurangabad, bus to Lonar. Martian alkaline lake", coordinates: [205, 410], travelTime: "22 hrs (Connecting Trains)", image: "images/varkala.png" },
+      { name: "Shani Shingnapur", state: "Maharashtra", note: "Bus from Aurangabad. Village with no doors — no theft in 300 years", coordinates: [185, 420], travelTime: "4 hrs (State Bus)", image: "images/jaisalmer.png" },
+      { name: "Gokarna", state: "Karnataka", note: "Night train to Gokarna Road station. Cliffs, caves, uncrowded beaches", coordinates: [156, 528], travelTime: "14 hrs (Sleeper Bus)", image: "images/varkala.png" },
+      { name: "Varkala", state: "Kerala", note: "Bus south. Red cliff beaches, ayurvedic spa culture", coordinates: [164, 638], travelTime: "11 hrs (Netravati Express)", image: "images/varkala.png" },
+      { name: "Dhanushkodi", state: "Tamil Nadu", note: "Bus via Madurai to Rameswaram, then jeep to ghost town at land's end", coordinates: [218, 650], travelTime: "8 hrs (Train & local Jeep)", image: "images/varkala.png" },
+      { name: "Kanyakumari", state: "Tamil Nadu", note: "Bus along coast. Sunrise where three oceans meet.", coordinates: [184, 665], travelTime: "4 hrs (Coastal Bus)", image: "images/varkala.png" },
     ],
   },
   {
@@ -229,15 +233,15 @@ const ITINERARIES = [
     color: "#8b5e3c",
     accent: "#f4a261",
     stops: [
-      { name: "Phugtal Monastery", state: "Zanskar, Ladakh", note: "Bus from Leh to Padum (2 days via Kargil), then hike. A monastery fused into a cave cliff", lat: 33.268, lng: 77.179 },
-      { name: "Chopta / Tungnath", state: "Uttarakhand", note: "Night bus to Rishikesh then Ukhimath. World's highest Shiva temple amid rhododendrons", lat: 30.4933, lng: 79.2171 },
-      { name: "Khajuraho", state: "Madhya Pradesh", note: "Night train to Jhansi, bus to Khajuraho. Erotic tantric temples in a small town", lat: 24.8318, lng: 79.9199 },
-      { name: "Orchha", state: "MP", note: "Bus back to Jhansi. Cenotaphs and riverside palaces", lat: 25.3516, lng: 78.6399 },
-      { name: "Lepakshi Temple", state: "Andhra Pradesh", note: "Train to Bangalore, bus to Lepakshi. A pillar that hangs in mid-air since the 16th century", lat: 13.8105, lng: 77.6093 },
-      { name: "Hampi", state: "Karnataka", note: "Bus from Bangalore. A kingdom of boulders, temples and history", lat: 15.335, lng: 76.46 },
-      { name: "Chikmagalur", state: "Karnataka", note: "Bus via Hassan. India's coffee heartland, misty peaks, Baba Budan Hills", lat: 13.3161, lng: 75.7720 },
-      { name: "Vagamon", state: "Kerala", note: "Bus via Periyar. Meadows in the clouds, completely off-radar", lat: 9.6850, lng: 76.9052 },
-      { name: "Kanyakumari", state: "Tamil Nadu", note: "Night bus from Trivandrum. Land's end.", lat: 8.0883, lng: 77.5385 },
+      { name: "Phugtal Monastery", state: "Zanskar, Ladakh", note: "Bus from Leh to Padum (2 days via Kargil), then hike. A monastery fused into a cave cliff", coordinates: [228, 90], travelTime: "Start", image: "images/spiti_valley.png" },
+      { name: "Chopta / Tungnath", state: "Uttarakhand", note: "Night bus to Rishikesh then Ukhimath. World's highest Shiva temple amid rhododendrons", coordinates: [248, 160], travelTime: "24 hrs (Padum & Rishikesh Sumos)", image: "images/gurez_valley.png" },
+      { name: "Khajuraho", state: "Madhya Pradesh", note: "Night train to Jhansi, bus to Khajuraho. Erotic tantric temples in a small town", coordinates: [268, 275], travelTime: "16 hrs (Night Train)", image: "images/hampi.png" },
+      { name: "Orchha", state: "MP", note: "Bus back to Jhansi. Cenotaphs and riverside palaces", coordinates: [246, 282], travelTime: "4 hrs (Regional Bus)", image: "images/hampi.png" },
+      { name: "Lepakshi Temple", state: "Andhra Pradesh", note: "Train to Bangalore, bus to Lepakshi. A pillar that hangs in mid-air since the 16th century", coordinates: [202, 538], travelTime: "20 hrs (Karnataka Express)", image: "images/hampi.png" },
+      { name: "Hampi", state: "Karnataka", note: "Bus from Bangalore. A kingdom of boulders, temples and history", coordinates: [182, 510], travelTime: "6 hrs (Regional Train)", image: "images/hampi.png" },
+      { name: "Chikmagalur", state: "Karnataka", note: "Bus via Hassan. India's coffee heartland, misty peaks, Baba Budan Hills", coordinates: [168, 555], travelTime: "7 hrs (Local Bus)", image: "images/ziro_valley.png" },
+      { name: "Vagamon", state: "Kerala", note: "Bus via Periyar. Meadows in the clouds, completely off-radar", coordinates: [172, 615], travelTime: "9 hrs (Western Ghats Bus)", image: "images/ziro_valley.png" },
+      { name: "Kanyakumari", state: "Tamil Nadu", note: "Night bus from Trivandrum. Land's end.", coordinates: [184, 665], travelTime: "6 hrs (Local Train)", image: "images/varkala.png" },
     ],
   },
   {
@@ -249,14 +253,14 @@ const ITINERARIES = [
     color: "#c4a24b",
     accent: "#ffd166",
     stops: [
-      { name: "Srinagar / Gurez Valley", state: "J&K", note: "Night bus into Gurez. The valley that time forgot", lat: 34.5194, lng: 74.9714 },
-      { name: "Amritsar", state: "Punjab", note: "Night bus south. Golden Temple at 4am — uncrowded, spiritual, overwhelming", lat: 31.634, lng: 74.8723 },
-      { name: "Bikaner / Khimsar Dunes", state: "Rajasthan", note: "Bus via Jodhpur. Khimsar — unknown golden dunes, no crowds, camel shadows at sunset", lat: 27.0238, lng: 72.765 },
-      { name: "Dholavira", state: "Gujarat", note: "Bus to Bhuj, then shared jeep to salt desert island. 5,000-year-old city", lat: 23.8878, lng: 70.213 },
-      { name: "Rann of Kutch (Dhordo)", state: "Gujarat", note: "Salt white horizon to the edge of the world. Full moon night is surreal", lat: 23.6523, lng: 69.9096 },
-      { name: "Gandikota", state: "Andhra Pradesh", note: "Train from Bhuj to Kurnool via Ahmedabad, then bus. India's Grand Canyon fort", lat: 15.4156, lng: 78.2558 },
-      { name: "Dhanushkodi", state: "Tamil Nadu", note: "Train to Rameswaram. Ghost town, two oceans, Sri Lanka 18km away", lat: 9.1767, lng: 79.4072 },
-      { name: "Kanyakumari", state: "Tamil Nadu", note: "Bus along coast. Sunrise at the edge of the subcontinent.", lat: 8.0883, lng: 77.5385 },
+      { name: "Srinagar / Gurez Valley", state: "J&K", note: "Night bus into Gurez. The valley that time forgot", coordinates: [185, 75], travelTime: "Start", image: "images/gurez_valley.png" },
+      { name: "Amritsar", state: "Punjab", note: "Night bus south. Golden Temple at 4am — uncrowded, spiritual, overwhelming", coordinates: [180, 150], travelTime: "18 hrs (Jammu Bus & Train)", image: "images/hampi.png" },
+      { name: "Bikaner / Khimsar Dunes", state: "Rajasthan", note: "Bus via Jodhpur. Khimsar — unknown golden dunes, no crowds, camel shadows at sunset", coordinates: [135, 232], travelTime: "8 hrs (Rajasthan Sleeper)", image: "images/jaisalmer.png" },
+      { name: "Dholavira", state: "Gujarat", note: "Bus to Bhuj, then shared jeep to salt desert island. 5,000-year-old city", coordinates: [108, 305], travelTime: "16 hrs (Express Train & Jeep)", image: "images/jaisalmer.png" },
+      { name: "Rann of Kutch (Dhordo)", state: "Gujarat", note: "Salt white horizon to the edge of the world. Full moon night is surreal", coordinates: [95, 310], travelTime: "4 hrs (Local Taxi)", image: "images/jaisalmer.png" },
+      { name: "Gandikota", state: "Andhra Pradesh", note: "Train from Bhuj to Kurnool via Ahmedabad, then bus. India's Grand Canyon fort", coordinates: [202, 532], travelTime: "24 hrs (Long-haul Trains)", image: "images/jaisalmer.png" },
+      { name: "Dhanushkodi", state: "Tamil Nadu", note: "Train to Rameswaram. Ghost town, two oceans, Sri Lanka 18km away", coordinates: [218, 650], travelTime: "12 hrs (Madurai Sleeper)", image: "images/varkala.png" },
+      { name: "Kanyakumari", state: "Tamil Nadu", note: "Bus along coast. Sunrise at the edge of the subcontinent.", coordinates: [184, 665], travelTime: "4 hrs (Coastal Bus)", image: "images/varkala.png" },
     ],
   },
 ];
@@ -295,150 +299,10 @@ const StarRating = ({ rating }) => {
   );
 };
 
-const SimpleMap = ({ stops, color, accent, activeIndex }) => {
-  // SVG map of India with simplified high-fidelity path
-  const indiaOutline =
-    "M 220 30 L 240 40 L 260 35 L 280 50 L 300 45 L 320 60 L 340 55 L 350 70 L 360 85 L 370 100 L 375 120 L 380 140 L 370 155 L 360 170 L 350 185 L 355 200 L 360 215 L 350 230 L 340 245 L 330 260 L 320 275 L 315 290 L 310 310 L 300 325 L 290 340 L 280 355 L 270 370 L 260 385 L 255 400 L 250 420 L 245 440 L 240 455 L 235 465 L 230 470 L 225 460 L 220 445 L 215 430 L 210 415 L 205 400 L 200 385 L 195 370 L 190 355 L 185 340 L 180 325 L 175 310 L 170 295 L 165 280 L 160 265 L 155 250 L 150 235 L 145 220 L 140 205 L 135 190 L 130 175 L 125 160 L 120 145 L 115 130 L 110 115 L 115 100 L 125 88 L 140 78 L 158 68 L 175 58 L 192 48 L 210 38 Z";
-
-  // Approximate lat/lng to SVG coords for India
-  // India range: lat 8–37, lng 68–97
-  const toSVG = (lat, lng) => {
-    const x = ((lng - 68) / (97 - 68)) * 320 + 90;
-    const y = ((37 - lat) / (37 - 8)) * 450 + 15;
-    return { x, y };
-  };
-
-  return (
-    <div style={{ position: "relative", width: "100%", maxWidth: "460px", margin: "0 auto" }}>
-      <svg
-        viewBox="60 10 400 500"
-        style={{
-          width: "100%",
-          height: "auto",
-          filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.8))",
-        }}
-      >
-        {/* Sleek Grid Pattern */}
-        <defs>
-          <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.015)" strokeWidth="1" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#mapGrid)" />
-
-        {/* Outer Glow India shape */}
-        <path
-          d={indiaOutline}
-          fill="rgba(14, 14, 25, 0.4)"
-          stroke={color}
-          strokeWidth="3"
-          opacity="0.15"
-          style={{ filter: "blur(6px)" }}
-        />
-
-        {/* India background shape */}
-        <path
-          d={indiaOutline}
-          fill="#09090f"
-          stroke="rgba(255,255,255,0.12)"
-          strokeWidth="1.5"
-          opacity="0.9"
-          style={{ transition: "stroke 0.5s ease" }}
-        />
-
-        {/* Route glow line */}
-        {stops.length > 1 && (
-          <polyline
-            points={stops
-              .map((s) => {
-                const { x, y } = toSVG(s.lat, s.lng);
-                return `${x},${y}`;
-              })
-              .join(" ")}
-            fill="none"
-            stroke={accent}
-            strokeWidth="4"
-            opacity="0.25"
-            style={{ filter: "blur(4px)" }}
-          />
-        )}
-
-        {/* Route path line */}
-        {stops.length > 1 && (
-          <polyline
-            points={stops
-              .map((s) => {
-                const { x, y } = toSVG(s.lat, s.lng);
-                return `${x},${y}`;
-              })
-              .join(" ")}
-            fill="none"
-            stroke={accent}
-            strokeWidth="1.8"
-            strokeDasharray="5 3"
-            opacity="0.75"
-          />
-        )}
-
-        {/* Stop markers */}
-        {stops.map((stop, i) => {
-          const { x, y } = toSVG(stop.lat, stop.lng);
-          const isActive = activeIndex === i;
-
-          return (
-            <g key={i} style={{ cursor: "pointer" }}>
-              {/* Outer pulsing ring for active item */}
-              {isActive && (
-                <circle
-                  cx={x}
-                  cy={y}
-                  r="16"
-                  fill="none"
-                  stroke={accent}
-                  strokeWidth="1.5"
-                  className="map-glow-ring"
-                />
-              )}
-
-              {/* Selection ring background */}
-              <circle
-                cx={x}
-                cy={y}
-                r={isActive ? "10" : "7"}
-                fill={isActive ? accent : "#0a0a0f"}
-                stroke={isActive ? "#ffffff" : color}
-                strokeWidth={isActive ? "2" : "1.5"}
-                style={{ transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)" }}
-              />
-
-              {isActive && (
-                <circle
-                  cx={x}
-                  cy={y}
-                  r="3"
-                  fill="#000"
-                />
-              )}
-
-              {/* Smaller dot when not active */}
-              {!isActive && (
-                <circle
-                  cx={x}
-                  cy={y}
-                  r="2"
-                  fill={accent}
-                />
-              )}
-            </g>
-          );
-        })}
-      </svg>
-    </div>
-  );
-};
+// Detailed interactive India map handles coordinates and boundaries.
 
 export default function App() {
-  const [view, setView] = useState("gems"); // gems | itineraries
+  const [view, setView] = useState("itineraries"); // default page is itineraries (Mystical Routes)
   const [selected, setSelected] = useState(null);
   const [activeItin, setActiveItin] = useState(0);
   const [hoveredGem, setHoveredGem] = useState(null);
@@ -1348,49 +1212,124 @@ export default function App() {
                       ✦ Subcontinent Map
                     </div>
 
-                    <SimpleMap
-                      stops={itin.stops}
-                      color={itin.color}
-                      accent={itin.accent}
-                      activeIndex={activeStopIndex}
+                    <IndiaMap
+                      activeStop={selectedStop}
+                      itineraryStops={itin.stops}
+                      onStopClick={(stop) => {
+                        const idx = itin.stops.findIndex((s) => s.name === stop.name);
+                        if (idx !== -1) {
+                          setActiveStopIndex(idx);
+                        }
+                      }}
                     />
 
-                    {/* Active stop mini-card at bottom of map */}
+                    {/* Active stop spotlight card with stunning image and travel time */}
                     <div
+                      className="glass-panel"
                       style={{
                         marginTop: "24px",
-                        padding: "16px 20px",
-                        borderRadius: "12px",
-                        background: "rgba(5, 5, 8, 0.4)",
-                        border: `1px dashed ${itin.color}35`,
+                        borderRadius: "16px",
+                        overflow: "hidden",
+                        border: `1px solid rgba(255,255,255,0.08)`,
+                        boxShadow: "0 10px 30px rgba(0,0,0,0.5)",
                       }}
                     >
-                      <div
-                        style={{
-                          fontSize: "10px",
-                          fontWeight: "700",
-                          fontFamily: "var(--font-sans)",
-                          color: itin.accent,
-                          textTransform: "uppercase",
-                          letterSpacing: "0.1em",
-                          marginBottom: "4px",
-                        }}
-                      >
-                        Stop {activeStopIndex + 1} Spotlight
+                      {/* Destination Spotlight Image Header */}
+                      <div style={{ position: "relative", width: "100%", height: "180px", overflow: "hidden" }}>
+                        <img
+                          src={getImagePath(selectedStop.image)}
+                          alt={selectedStop.name}
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "cover",
+                            filter: "brightness(0.85) contrast(1.05)",
+                            transition: "all 0.5s ease",
+                          }}
+                          className="hover:scale-105"
+                        />
+                        {/* Gradient shade */}
+                        <div
+                          style={{
+                            position: "absolute",
+                            bottom: 0,
+                            left: 0,
+                            right: 0,
+                            height: "80px",
+                            background: "linear-gradient(to top, rgba(14, 14, 22, 1) 0%, rgba(14, 14, 22, 0) 100%)",
+                          }}
+                        />
+
+                        {/* Estimated Travel Time Overlay Pill */}
+                        <div
+                          style={{
+                            position: "absolute",
+                            top: "12px",
+                            right: "12px",
+                            background: "rgba(15, 23, 42, 0.75)",
+                            backdropFilter: "blur(8px)",
+                            border: `1px solid rgba(251, 191, 36, 0.4)`,
+                            borderRadius: "20px",
+                            padding: "4px 12px",
+                            fontSize: "11px",
+                            fontWeight: "700",
+                            color: "var(--color-gold)",
+                            boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "6px",
+                          }}
+                        >
+                          <span>⏱</span>
+                          <span>{selectedStop.travelTime}</span>
+                        </div>
+
+                        <div
+                          style={{
+                            position: "absolute",
+                            bottom: "12px",
+                            left: "16px",
+                          }}
+                        >
+                          <span
+                            style={{
+                              fontSize: "10px",
+                              fontWeight: "700",
+                              fontFamily: "var(--font-sans)",
+                              color: itin.accent,
+                              textTransform: "uppercase",
+                              letterSpacing: "0.15em",
+                            }}
+                          >
+                            Stop {activeStopIndex + 1} Spotlight
+                          </span>
+                          <h3
+                            style={{
+                              fontSize: "20px",
+                              fontWeight: "600",
+                              fontFamily: "var(--font-display)",
+                              color: "#ffffff",
+                              margin: "2px 0 0",
+                              textShadow: "0 2px 4px rgba(0,0,0,0.5)",
+                            }}
+                          >
+                            {selectedStop.name}
+                          </h3>
+                        </div>
                       </div>
-                      <div
-                        style={{
-                          fontSize: "16px",
-                          fontWeight: "500",
-                          fontFamily: "var(--font-display)",
-                          color: "#ffffff",
-                          marginBottom: "6px",
-                        }}
-                      >
-                        {selectedStop.name}
-                      </div>
-                      <div style={{ color: "var(--text-secondary)", fontSize: "12.5px", lineHeight: "1.5" }}>
-                        {selectedStop.note}
+
+                      {/* Content panel */}
+                      <div style={{ padding: "16px 20px" }}>
+                        <div
+                          style={{
+                            color: "var(--text-secondary)",
+                            fontSize: "13px",
+                            lineHeight: "1.6",
+                            fontWeight: "300",
+                          }}
+                        >
+                          {selectedStop.note}
+                        </div>
                       </div>
                     </div>
                   </div>
